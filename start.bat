@@ -1,5 +1,6 @@
 @echo off
-echo Starting My App Expenses...
+echo Installing dependencies and starting My App Expenses (Vite)...
 cd /d "%~dp0"
-npm start
+call npm install
+npm run dev
 pause

@@ -1,4 +1,4 @@
-export const getWeekSpending = (transactions) => {
+export const getWeekSpending = (transactions: { date: string; type: string; amount: number }[]) => {
     const now = new Date();
     const startOfWeek = new Date(now.setDate(now.getDate() - now.getDay()));
     startOfWeek.setHours(0, 0, 0, 0);
@@ -11,7 +11,7 @@ export const getWeekSpending = (transactions) => {
         .reduce((sum, t) => sum + Number(t.amount), 0);
 };
 
-export const getMonthSpending = (transactions) => {
+export const getMonthSpending = (transactions: { date: string; type: string; amount: number }[]) => {
     const now = new Date();
     const currentMonth = now.getMonth();
     const currentYear = now.getFullYear();
@@ -26,7 +26,7 @@ export const getMonthSpending = (transactions) => {
         .reduce((sum, t) => sum + Number(t.amount), 0);
 };
 
-export const formatCurrency = (amount) => {
+export const formatCurrency = (amount: number) => {
     return new Intl.NumberFormat('en-IN', {
         style: 'currency',
         currency: 'INR'
